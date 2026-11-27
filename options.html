@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReplAIer Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1 class="page-title">ReplAIer</h1>
+      <p class="page-subtitle">API Configuration</p>
+    </header>
+
+    <main class="options-content">
+      <section class="settings-section">
+        <h2 class="section-title">Settings</h2>
+
+        <div class="setting-item">
+          <label for="api-key" class="setting-label">Google Gemini API Key</label>
+          <input type="password" id="api-key" class="setting-input" placeholder="AIza...-...">
+          <p class="setting-hint">Get your key from: makersuite.google.com</p>
+        </div>
+
+        <button id="save-btn" class="save-btn">
+          Save Settings
+        </button>
+      </section>
+
+      <section class="divider-section"></section>
+
+      <section class="info-section">
+        <h2 class="section-title">How It Works</h2>
+        <ul class="info-list">
+          <li>Click the ReplAIer icon in your toolbar</li>
+          <li>Paste text you want a reply for</li>
+          <li>Choose a response style or add custom instructions</li>
+          <li>Click "Generate Reply"</li>
+          <li>Copy the reply to your clipboard</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReplAIer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <span class="logo">ReplAIer</span>
+      <span class="status-dot" id="status-dot"></span>
+    </header>
+
+    <!-- Screen shown when NO API key is set -->
+    <main class="popup-content" id="no-key-screen">
+      <div class="empty-state">
+        <div class="empty-icon">🔑</div>
+        <p class="empty-text">Add your Gemini API key to start generating replies.</p>
+        <button id="setup-btn" class="setup-btn">Set API Key</button>
+      </div>
+    </main>
+
+    <!-- Screen shown when API key IS set -->
+    <main class="popup-content" id="main-screen" style="display: none;">
+      <div class="field-group">
+        <label for="text-input" class="field-label">Text to reply to</label>
+        <textarea id="text-input" placeholder="Paste the message, question, or text you want to reply to..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="model-select" class="field-label">Model</label>
+        <select id="model-select" class="select-input">
+          <option value="gemini-3.8-flash">gemini-3.8-flash (latest)</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+        <p class="field-hint" id="model-hint">Loaded from your API key</p>
+      </div>
+
+      <div class="field-group">
+        <label for="style-select" class="field-label">Response style</label>
+        <div class="style-chips" id="style-chips">
+          <button class="chip" data-style="professional">Professional</button>
+          <button class="chip" data-style="friendly">Friendly</button>
+          <button class="chip" data-style="concise">Concise</button>
+          <button class="chip" data-style="helpful">Helpful</button>
+          <button class="chip" data-style="correction">Fix grammar</button>
+          <button class="chip" data-style="followup">Follow-up</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="custom-prompt" class="field-label">Custom instructions <span class="optional">(optional)</span></label>
+        <div class="custom-prompt-row">
+          <textarea id="custom-prompt" rows="1" placeholder="e.g., keep it under 50 words, mention my availability..."></textarea>
+          <button id="save-instruction-btn" class="icon-btn" title="Save this instruction">💾</button>
+        </div>
+        <div id="saved-instructions" class="saved-instructions" style="display: none;"></div>
+      </div>
+
+      <button id="generate-btn" class="generate-btn">Generate Reply</button>
+
+      <div id="result-area" class="result-area" style="display: none;">
+        <div class="result-label">Your reply</div>
+        <div id="result-text" class="result-text"></div>
+        <button id="copy-btn" class="copy-btn">Copy to clipboard</button>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
